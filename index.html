@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Praise ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #280713, #741c38, #3b0718);
+    font-family: Georgia, serif;
+    color: #fff5e9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.small-text {
+    color: #e7c68c;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    color: #f5d9aa;
+    margin-bottom: 15px;
+}
+
+.instruction {
+    font-size: 14px;
+    color: #f7dce4;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 270px;
+    height: 175px;
+    background: #e8cba9;
+    margin: 0 auto;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px #17020b80;
+    transition: transform 0.4s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 135px solid transparent;
+    border-right: 135px solid transparent;
+    border-top: 100px solid #d5ad82;
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 135px solid #f0d8b9;
+    border-right: 135px solid #e4c29d;
+    border-top: 87px solid transparent;
+    border-bottom: 87px solid #d7b18a;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    background: #8e173d;
+    border-radius: 50%;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    transition: opacity 0.4s;
+}
+
+/* LETTER */
+
+.letter {
+    position: fixed;
+    width: calc(100% - 36px);
+    max-width: 420px;
+    max-height: 78vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: #fff8eb;
+    color: #542033;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 30px) scale(0.9);
+    padding: 30px 23px;
+    border-radius: 12px;
+    box-shadow: 0 20px 70px #0009;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.7s ease;
+    pointer-events: none;
+    text-align: center;
+}
+
+.letter h2 {
+    font-size: 25px;
+    color: #8e173d;
+    margin-bottom: 22px;
+    line-height: 1.4;
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.letter .signature {
+    font-style: italic;
+    font-weight: bold;
+    color: #8e173d;
+    margin-top: 22px;
+}
+
+.close-btn {
+    background: #8e173d;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* OPEN ANIMATION */
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.letter.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+.footer {
+    margin-top: 55px;
+    color: #e7c68c;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #f3b4c6;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    .envelope:hover {
+        transform: scale(0.9);
+    }
+
+    .letter {
+        padding: 24px 18px;
+        max-height: 75vh;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="small-text">A SPECIAL MESSAGE FOR YOU</p>
+
+    <h1>Happy Birthday, Praise ❤️</h1>
+
+    <p class="instruction" id="instruction">
+        I have something special for you...
+        <br>Tap the envelope to open your letter 💌
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="seal">♥</div>
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Happy Birthday, My Love ❤️</h2>
+
+        <p>My dearest Praise,</p>
+
+        <p>
+            Happy birthday, my love! I honestly don't know
+            where to begin, but I want you to know how
+            grateful I am to have you in my life.
+        </p>
+
+        <p>
+            It's funny how 2025 came with so many
+            unexpected things, and I never knew that
+            meeting you would become one of the
+            most beautiful parts of my story.
+        </p>
+
+        <p>
+            I'm so glad I met you. I'm so glad our paths
+            crossed, and I'm grateful for every moment,
+            every laugh, every conversation and every
+            memory we've made together.
+        </p>
+
+        <p>
+            I pray this new year brings you happiness,
+            favour, success, good health and everything
+            your heart desires. May God continue to
+            guide you, protect you and bless the
+            works of your hands.
+        </p>
+
+        <p>
+            Here's to many more years, many more
+            birthdays and many more beautiful
+            memories together. I look forward to
+            celebrating you over and over again.
+        </p>
+
+        <p>
+            I love you so, so much, baby.
+            I'm always rooting for you. ❤️
+        </p>
+
+        <p class="signature">
+            Forever yours,<br>
+            Your girl ❤️
+        </p>
+
+        <button class="close-btn" onclick="closeLetter(event)">
+            Close Letter ♥
+        </button>
+
+    </div>
+
+    <p class="footer">
+        MADE WITH LOVE, JUST FOR YOU
+    </p>
+
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const instruction = document.getElementById("instruction");
+
+function openLetter() {
+
+    if (letter.classList.contains("show")) {
+        return;
+    }
+
+    envelope.classList.add("open");
+
+    instruction.innerHTML =
+        "A little piece of my heart, just for you ❤️";
+
+    setTimeout(() => {
+        letter.classList.add("show");
+    }, 450);
+}
+
+function closeLetter(event) {
+
+    event.stopPropagation();
+
+    letter.classList.remove("show");
+    envelope.classList.remove("open");
+
+    instruction.innerHTML =
+        "Tap the envelope to open your letter 💌";
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
